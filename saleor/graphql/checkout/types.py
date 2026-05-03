@@ -49,6 +49,7 @@ from ..core.descriptions import (
     ADDED_IN_319,
     ADDED_IN_321,
     ADDED_IN_323,
+    ADDED_IN_324,
     PREVIEW_FEATURE,
 )
 from ..core.doc_category import DOC_CATEGORY_CHECKOUT
@@ -615,6 +616,10 @@ class Checkout(SyncWebhookControlContextModelObjectType[models.Checkout]):
         required=True,
         description="The note for the checkout.",
         deprecation_reason="Use `customerNote` instead.",
+    )
+    purchase_order_number = graphene.String(
+        description="Purchase order number assigned to the checkout." + ADDED_IN_324,
+        required=False,
     )
     discount = graphene.Field(
         Money,

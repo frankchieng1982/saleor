@@ -30,7 +30,12 @@ from ...account.types import AddressInput
 from ...app.dataloaders import get_app_promise
 from ...core import ResolveInfo
 from ...core.context import SyncWebhookControlContext
-from ...core.descriptions import ADDED_IN_318, ADDED_IN_321, DEPRECATED_IN_3X_INPUT
+from ...core.descriptions import (
+    ADDED_IN_318,
+    ADDED_IN_321,
+    ADDED_IN_324,
+    DEPRECATED_IN_3X_INPUT,
+)
 from ...core.doc_category import DOC_CATEGORY_ORDERS
 from ...core.enums import LanguageCodeEnum
 from ...core.mutations import ModelWithRestrictedChannelAccessMutation
@@ -144,6 +149,10 @@ class DraftOrderInput(BaseInputObjectType):
     )
     external_reference = graphene.String(
         description="External ID of this order.", required=False
+    )
+    purchase_order_number = graphene.String(
+        description="Purchase order number assigned to the order." + ADDED_IN_324,
+        required=False,
     )
     metadata = NonNullList(
         MetadataInput,

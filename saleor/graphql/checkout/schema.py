@@ -27,6 +27,7 @@ from .mutations import (
     CheckoutCustomerDetach,
     CheckoutCustomerNoteUpdate,
     CheckoutDelete,
+    CheckoutPurchaseOrderNumberUpdate,
     CheckoutDeliveryMethodUpdate,
     CheckoutEmailUpdate,
     CheckoutLanguageCodeUpdate,
@@ -134,6 +135,7 @@ class CheckoutMutations(graphene.ObjectType):
     checkout_customer_detach = CheckoutCustomerDetach.Field()
     checkout_customer_note_update = CheckoutCustomerNoteUpdate.Field()
     checkout_delete = CheckoutDelete.Field()
+    checkout_purchase_order_number_update = CheckoutPurchaseOrderNumberUpdate.Field()
     checkout_email_update = CheckoutEmailUpdate.Field()
     checkout_line_delete = CheckoutLineDelete.Field(
         deprecation_reason="Use `checkoutLinesDelete` instead."
