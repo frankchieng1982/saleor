@@ -83,6 +83,12 @@ def prepare_order_search_vector_value(
                 Value(order.external_reference), config="simple", weight="B"
             )
         )
+    if order.purchase_order_number:
+        search_vectors.append(
+            NoValidationSearchVector(
+                Value(order.purchase_order_number), config="simple", weight="B"
+            )
+        )
 
     search_vectors += generate_order_payments_search_vector_value(order)
     search_vectors += generate_order_discounts_search_vector_value(order)

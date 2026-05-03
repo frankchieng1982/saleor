@@ -80,6 +80,7 @@ from ..core.descriptions import (
     ADDED_IN_320,
     ADDED_IN_321,
     ADDED_IN_322,
+    ADDED_IN_324,
     DEPRECATED_IN_3X_INPUT,
     PREVIEW_FEATURE,
 )
@@ -1782,6 +1783,10 @@ class Order(SyncWebhookControlContextModelObjectType[ModelObjectType[models.Orde
     )
     external_reference = graphene.String(
         description="External ID of this order.", required=False
+    )
+    purchase_order_number = graphene.String(
+        description="Purchase order number assigned to the order." + ADDED_IN_324,
+        required=False,
     )
     checkout_id = graphene.ID(
         description="ID of the checkout that the order was created from.",

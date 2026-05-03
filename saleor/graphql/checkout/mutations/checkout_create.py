@@ -22,7 +22,7 @@ from ...app.dataloaders import get_app_promise
 from ...channel.utils import clean_channel
 from ...core import ResolveInfo
 from ...core.context import SyncWebhookControlContext
-from ...core.descriptions import ADDED_IN_321
+from ...core.descriptions import ADDED_IN_321, ADDED_IN_324
 from ...core.doc_category import DOC_CATEGORY_CHECKOUT
 from ...core.enums import LanguageCodeEnum
 from ...core.mutations import DeprecatedModelMutation
@@ -201,6 +201,10 @@ class CheckoutCreateInput(BaseInputObjectType):
             f"{MetadataInputDescription.PRIVATE_METADATA_INPUT}"
             f"{ADDED_IN_321}"
         ),
+        required=False,
+    )
+    purchase_order_number = graphene.String(
+        description="Purchase order number assigned to the checkout." + ADDED_IN_324,
         required=False,
     )
 
