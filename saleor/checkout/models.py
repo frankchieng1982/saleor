@@ -176,6 +176,9 @@ class Checkout(models.Model):
         on_delete=models.SET_NULL,
     )
     note = models.TextField(blank=True, default="")
+    purchase_order_number = models.CharField(
+        max_length=255, blank=True, null=True, db_index=True
+    )
 
     currency = models.CharField(
         max_length=settings.DEFAULT_CURRENCY_CODE_LENGTH,

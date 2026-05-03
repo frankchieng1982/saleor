@@ -43,6 +43,7 @@ DRAFT_ORDER_UPDATE_FIELDS = {
     "language_code",
     "metadata",
     "private_metadata",
+    "purchase_order_number",
     "redirect_url",
     "search_vector",
     "shipping_address",

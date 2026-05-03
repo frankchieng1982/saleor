@@ -353,6 +353,9 @@ class Order(ModelWithMetadata, ModelWithExternalReference):
     gift_cards = models.ManyToManyField(GiftCard, blank=True, related_name="orders")
     display_gross_prices = models.BooleanField(default=True)
     customer_note = models.TextField(blank=True, default="")
+    purchase_order_number = models.CharField(
+        max_length=255, blank=True, null=True, db_index=True
+    )
     weight = MeasurementField(
         measurement=Weight,
         unit_choices=WeightUnits.CHOICES,
