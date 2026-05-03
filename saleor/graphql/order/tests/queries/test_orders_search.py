@@ -574,3 +574,40 @@ def test_orders_search_by_none_value(
     # then
     content = get_graphql_content(response)
     assert len(content["data"]["orders"]["edges"]) == len(order_list)
+
+
+@pytest.mark.parametrize(
+    ("search_value", "expected_order_idxes"),
+    [
+        ("PO-2024-001", [0]),
+        ("PO-2024", [0, 1]),
+        ("PO-2024-002", [1]),
+        ("nonexistent-po", []),
+    ],
+)
+def test_orders_query_with_search_by_purchase_order_number(
+    search_value,
+    expected_order_idxes,
+    staff_api_client,
+    permission_group_manage_orders,
+    order_list,
+):
+    purchase_order_numbers = ["PO-2024-001", "PO-2024-002", ""]
+    for order, po_num in zip(order_list, purchase_order_numbers, strict=True):
+        order.purchase_order_number = po_num
+    Order.objects.bulk_update(order_list, ["purchase_order_number"])
+
+    update_orders_search_vector(order_list)
+
+    variables = {"search": search_value}
+    permission_group_manage_orders.user_set.add(staff_api_client.user)
+
+    response = staff_api_client.post_graphql(ORDERS_QUERY_WITH_SEARCH, variables)
+
+    content = get_graphql_content(response)
+    assert content["data"]["orders"]["totalCount"] == len(expected_order_idxes)
+    returned_numbers = [
+        edge["node"]["number"] for edge in content["data"]["orders"]["edges"]
+    ]
+    expected_numbers = [str(order_list[idx].number) for idx in expected_order_idxes]
+    assert set(returned_numbers) == set(expected_numbers)
